@@ -40,7 +40,11 @@ export async function POST(request: NextRequest) {
     );
   } catch (error) {
     console.error("Failed to save contact message", error);
-    return NextResponse.json({ error: "We couldn't send your message. Please try again later." }, { status: 500 });
+    const code = (error as { code?: string })?.code ?? "UNKNOWN";
+    return NextResponse.json(
+      { error: "We couldn't send your message. Please try again later.", code },
+      { status: 500 },
+    );
   }
 
   return NextResponse.json({ message: "Your message has been received." }, { status: 201 });
