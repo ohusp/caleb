@@ -100,3 +100,7 @@ export const helpdeskLines = ["09050884098", "08032971127"].map(localPhone);
 export const officialLines = ["08111066581", "09079401471", "08133407155", "08032971127", "09050884098"].map(
   localPhone,
 );
+
+export const officialLines2 = ["08111066581", "09079401471", "08133407155"].map(
+  localPhone,
+);

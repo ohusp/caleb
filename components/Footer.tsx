@@ -1,4 +1,4 @@
-import { contact, helpdeskLines, img, officialLines, quickLinks, socialHandle, socials, supportLinks } from "@/lib/site";
+import { contact, helpdeskLines, img, officialLines2, quickLinks, socialHandle, socials, supportLinks } from "@/lib/site";
 import { IconPhone, IconWhatsApp, socialIcons } from "./Icons";
 import { NewsletterForm } from "./NewsletterForm";
 import { SmartLink } from "./SmartLink";
@@ -66,7 +66,7 @@ export function Footer() {
               </ul>
               <h4 className="footer-subhead">Official Lines</h4>
               <ul className="footer-contact">
-                {officialLines.map((line) => (
+                {officialLines2.map((line) => (
                   <li key={line.tel}>
                     <IconPhone />
                     <a href={line.tel}>{line.display}</a>
