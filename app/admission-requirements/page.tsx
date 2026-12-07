@@ -5,7 +5,7 @@ import { img } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Admission Requirements",
   description:
-    "Entry requirements for the B.Sc. Computer Science programme at Caleb University Distance Learning Centre.",
+    "Entry requirements for the B.Sc. Computer Science programme at Caleb University Distance Learning Centre (CUDLC).",
 };
 
 const directEntry = [

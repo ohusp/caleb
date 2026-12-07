@@ -7,7 +7,7 @@ import { contact, helpdeskLines, img, officialLines, socialHandle, socials } fro
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Contact Caleb University Distance Learning Centre about admission, study, or the online platform.",
+  description: "Contact Caleb University Distance Learning Centre (CUDLC) about admission, study, or the online platform.",
 };
 
 export default function ContactPage() {

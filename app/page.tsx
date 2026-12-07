@@ -6,7 +6,7 @@ import { SmartLink } from "@/components/SmartLink";
 import { img } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Caleb University",
+  title: "Caleb University Distance Learning Centre (CUDLC)",
   description:
     "World-class online education that integrates academic rigour, advanced learning technologies, and industry-relevant instruction.",
 };
@@ -76,14 +76,14 @@ export default function HomePage() {
         <div className="container split">
           <div className="about-collage">
             <span className="about-blob" aria-hidden="true" />
-            <img className="about-main" src={img("Caleb-studying.jpg")} alt="Students studying at Caleb University" />
+            <img className="about-main" src={img("Caleb-studying.jpg")} alt="Students studying at Caleb University Distance Learning Centre" />
             <img className="about-float" src={img("caleb-1-1.png")} alt="" />
           </div>
           <div>
-            <Eyebrow>About CALEB</Eyebrow>
+            <Eyebrow>About CUDLC</Eyebrow>
             <h2>Flexible Learning for Global Impact</h2>
             <p>
-              Welcome to the Caleb University Centre for Distance Learning (CUCDL), where education transcends
+              Welcome to the Caleb University Distance Learning Centre (CUDLC), where education transcends
               boundaries. We are committed to providing accessible, high-quality, and flexible university education to
               learners across Nigeria and beyond, leveraging technology and innovative pedagogy to empower
               professionals, lifelong learners, and underserved communities.

@@ -8,7 +8,7 @@ export function Footer() {
     <footer className="site-footer">
       <div className="container footer-top">
         <div className="footer-brand">
-          <img src={img("caleb-logo.png")} alt="Caleb University" />
+          <img src={img("caleb-logo.png")} alt="Caleb University Distance Learning Centre (CUDLC)" />
           <p>Making university education accessible to everyone, without discrimination, through flexible ICT-enabled learning.</p>
           <hr className="footer-rule" />
           <h4>Social Media</h4>
@@ -84,7 +84,7 @@ export function Footer() {
       </div>
       <div className="copyright">
         <div className="container">
-          <p>© 2026. Caleb University. All rights reserved.</p>
+          <p>© 2026. Caleb University Distance Learning Centre (CUDLC). All rights reserved.</p>
         </div>
       </div>
     </footer>

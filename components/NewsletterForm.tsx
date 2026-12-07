@@ -12,7 +12,7 @@ export function NewsletterForm() {
   }
 
   if (done) {
-    return <p className="form-note">You are subscribed. Watch your inbox for updates from Caleb University.</p>;
+    return <p className="form-note">You are subscribed. Watch your inbox for updates from Caleb University Distance Learning Centre (CUDLC).</p>;
   }
 
   return (

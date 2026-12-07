@@ -24,11 +24,11 @@ const archivo = Archivo({
 
 export const metadata: Metadata = {
   title: {
-    default: "Caleb University",
-    template: "%s – Caleb University",
+    default: "Caleb University Distance Learning Centre (CUDLC)",
+    template: "%s – CUDLC",
   },
   description:
-    "Caleb University is dedicated to the provision of world-class online education that integrates academic rigour, advanced learning technologies, and industry-relevant instruction.",
+    "Caleb University Distance Learning Centre (CUDLC) is dedicated to the provision of world-class online education that integrates academic rigour, advanced learning technologies, and industry-relevant instruction.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

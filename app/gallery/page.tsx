@@ -5,7 +5,7 @@ import { img } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Gallery",
-  description: "Photographs of Caleb University campus, tutorial rooms, and distance learning.",
+  description: "Photographs of the Caleb University Distance Learning Centre (CUDLC) campus, tutorial rooms, and distance learning.",
 };
 
 export default function GalleryPage() {

@@ -7,7 +7,7 @@ import { contact, img } from "@/lib/site";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "The Caleb University Distance Learning Centre brings degree programmes to students who cannot attend campus full-time.",
+    "The Caleb University Distance Learning Centre (CUDLC) brings degree programmes to students who cannot attend campus full-time.",
 };
 
 const points = [
@@ -61,7 +61,7 @@ export default function AboutPage() {
       <section className="section">
         <div className="container split">
           <div>
-            <Eyebrow>About Caleb</Eyebrow>
+            <Eyebrow>About CUDLC</Eyebrow>
             <h2>Quality University Education Without Boundaries</h2>
             <p>
               The Caleb University Distance Learning Centre (CUDLC) brings the university’s degree programmes to

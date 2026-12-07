@@ -46,7 +46,7 @@ export function Header() {
       <div className="header-bar">
         <div className="container header-inner">
           <SmartLink href="/" className="brand" onClick={() => setMobileOpen(false)}>
-            <img src={img("caleb-logo.png")} alt="Caleb University" />
+            <img src={img("caleb-logo.png")} alt="Caleb University Distance Learning Centre (CUDLC)" />
           </SmartLink>
           <button
             type="button"

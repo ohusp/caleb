@@ -29,7 +29,7 @@ export function Hero() {
           <p className="hero-kicker">Fostering Global Citizens, Inspiring Minds</p>
           <h1>A Diverse Community, A Global Education.</h1>
           <p>
-            Caleb University is dedicated to the provision of world-class online education that integrates academic
+            Caleb University Distance Learning Centre (CUDLC) is dedicated to the provision of world-class online education that integrates academic
             rigour, advanced learning technologies, and industry-relevant instruction. Our programmes equip students
             with the knowledge, practical competencies, and professional confidence required to succeed in an
             increasingly globalised economy.
