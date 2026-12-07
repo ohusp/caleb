@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
-import { db } from "@/lib/db";
 
 export const runtime = "nodejs";
 
 const LIMITS = { name: 255, email: 255, subject: 255, message: 5000 } as const;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const FAILED = "We couldn't send your message. Please try again later.";
 
 type Field = keyof typeof LIMITS;
 
@@ -31,20 +31,45 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Please check the form and try again.", errors }, { status: 422 });
   }
 
+  const apiUrl = process.env.CALEB_API_URL;
+  const secret = process.env.CONTACT_US_SECRET;
+  if (!apiUrl || !secret) {
+    console.error("CALEB_API_URL or CONTACT_US_SECRET is not set");
+    return NextResponse.json({ error: FAILED, code: "MISSING_CONFIG" }, { status: 500 });
+  }
+
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0].trim() || request.headers.get("x-real-ip") || null;
 
+  let response: Response;
   try {
-    await db.execute(
-      "INSERT INTO contact_us (name, email, subject, message, ip_address, created_at, updated_at) VALUES (?, ?, ?, ?, ?, NOW(), NOW())",
-      [values.name, values.email, values.subject, values.message, ip?.slice(0, 45) ?? null],
-    );
+    response = await fetch(new URL("contact-us", apiUrl.endsWith("/") ? apiUrl : `${apiUrl}/`), {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+        "X-Contact-Secret": secret,
+      },
+      body: JSON.stringify({ ...values, ip_address: ip }),
+      signal: AbortSignal.timeout(15000),
+      cache: "no-store",
+    });
   } catch (error) {
-    console.error("Failed to save contact message", error);
-    const code = (error as { code?: string })?.code ?? "UNKNOWN";
-    return NextResponse.json(
-      { error: "We couldn't send your message. Please try again later.", code },
-      { status: 500 },
-    );
+    console.error("Could not reach caleb-api", error);
+    return NextResponse.json({ error: FAILED, code: "API_UNREACHABLE" }, { status: 502 });
+  }
+
+  if (response.status === 422) {
+    const result = await response.json().catch(() => ({}));
+    const apiErrors: Record<string, string> = {};
+    for (const [field, messages] of Object.entries(result.errors ?? {})) {
+      if (field !== "ip_address") apiErrors[field] = Array.isArray(messages) ? String(messages[0]) : String(messages);
+    }
+    return NextResponse.json({ error: "Please check the form and try again.", errors: apiErrors }, { status: 422 });
+  }
+
+  if (!response.ok) {
+    console.error("caleb-api rejected contact message", response.status, await response.text().catch(() => ""));
+    return NextResponse.json({ error: FAILED, code: `API_${response.status}` }, { status: 502 });
   }
 
   return NextResponse.json({ message: "Your message has been received." }, { status: 201 });

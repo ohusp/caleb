@@ -8,7 +8,6 @@
     "start": "next start"
   },
   "dependencies": {
-    "mysql2": "^3.26.1",
     "next": "^15.5.6",
     "react": "^19.1.1",
     "react-dom": "^19.1.1"
