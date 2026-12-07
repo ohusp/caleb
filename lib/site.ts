@@ -27,7 +27,10 @@ export const nav: NavLink[] = [
   {
     label: "Admission",
     href: "/admission-requirements",
-    children: [{ label: "Admission Requirements", href: "/admission-requirements" }],
+    children: [
+      { label: "Admission Requirements", href: "/admission-requirements" },
+      { label: "Program Handbook", href: "/program-handbook" },
+    ],
   },
   {
     label: "Portal",
@@ -61,12 +64,12 @@ export const nav: NavLink[] = [
 export const quickLinks = [
   { label: "About", href: "/about" },
   { label: "Admissions", href: "/admission-requirements" },
-  { label: "Programmes", href: "#" },
+  { label: "Programmes", href: "/program-handbook" },
   { label: "Contact", href: "/contact" },
 ];
 
 export const supportLinks = [
-  { label: "DLC Policy", href: "http://localhost/caleb/program-handbook/" },
+  { label: "Program Handbook", href: "/program-handbook" },
   { label: "Student Portal", href: STUDENT_PORTAL },
   { label: "LMS", href: LMS_URL },
   { label: "Admission Requirements", href: "/admission-requirements" },

@@ -155,7 +155,7 @@ export default function AboutPage() {
             ))}
           </div>
           <p className="center-action">
-            <SmartLink href="http://localhost/caleb/general-info/" className="btn btn-outline">
+            <SmartLink href="/program-handbook" className="btn btn-outline">
               Learn More
             </SmartLink>
           </p>

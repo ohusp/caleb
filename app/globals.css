@@ -600,6 +600,29 @@ ul { margin: 0; padding: 0; list-style: none; }
 .info-list li { display: flex; gap: 14px; }
 .info-list h3 { margin-bottom: 4px; font-size: 18px; }
 .info-list p { margin: 0; }
+.flipbook-intro { max-width: 760px; margin-bottom: 32px; }
+.flipbook { display: grid; gap: 20px; }
+.flipbook-stage { width: 100%; max-width: 1100px; margin: 0 auto; }
+.flipbook-stage img { max-width: none; }
+.flipbook-status { text-align: center; padding: 60px 0; }
+.flipbook-status a { color: var(--accent); }
+.flipbook-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px; }
+.flipbook-controls span { color: var(--muted); min-width: 110px; text-align: center; }
+.flipbook-nav {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent);
+  background: #fff;
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.flipbook-nav:disabled { opacity: .4; cursor: default; }
+.flipbook-nav svg { width: 18px; height: 18px; }
+.flipbook-nav.is-prev svg { transform: rotate(180deg); }
+.flipbook-download { margin-left: 8px; }
 .contact-socials { margin-top: 32px; }
 .contact-socials h3 { font-size: 18px; margin-bottom: 6px; }
 .social-links { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
