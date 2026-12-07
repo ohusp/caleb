@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { Fragment } from "react";
 import { ContactForm } from "@/components/ContactForm";
-import { IconMail, IconPhone, IconPin } from "@/components/Icons";
+import { IconMail, IconPhone, IconPin, IconWhatsApp, socialIcons } from "@/components/Icons";
 import { PageBanner } from "@/components/PageBanner";
-import { contact, img } from "@/lib/site";
+import { contact, helpdeskLines, img, officialLines, socialHandle, socials } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -48,9 +49,32 @@ export default function ContactPage() {
                   <IconPhone />
                 </span>
                 <div>
-                  <h3>Contact</h3>
+                  <h3>Official Lines</h3>
                   <p>
-                    <a href={contact.phoneHref}>{contact.phone}</a>
+                    {officialLines.map((line, index) => (
+                      <Fragment key={line.tel}>
+                        {index > 0 && <br />}
+                        <a href={line.tel}>{line.display}</a>
+                      </Fragment>
+                    ))}
+                  </p>
+                </div>
+              </li>
+              <li>
+                <span className="is-fill">
+                  <IconWhatsApp />
+                </span>
+                <div>
+                  <h3>Helpdesk (WhatsApp)</h3>
+                  <p>
+                    {helpdeskLines.map((line, index) => (
+                      <Fragment key={line.whatsapp}>
+                        {index > 0 && <br />}
+                        <a href={line.whatsapp} target="_blank" rel="noopener noreferrer">
+                          {line.display}
+                        </a>
+                      </Fragment>
+                    ))}
                   </p>
                 </div>
               </li>
@@ -66,6 +90,25 @@ export default function ContactPage() {
                 </div>
               </li>
             </ul>
+            <div className="contact-socials">
+              <h3>Follow Us</h3>
+              <p>Contact us through any of our official channels. Follow our socials: {socialHandle}</p>
+              <ul className="social-links">
+                {socials.map((item) => {
+                  const Icon = socialIcons[item.icon];
+                  return (
+                    <li key={item.href}>
+                      <a href={item.href} target="_blank" rel="noopener noreferrer">
+                        <span>
+                          <Icon />
+                        </span>
+                        {item.label}
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
           </div>
         </div>
       </section>

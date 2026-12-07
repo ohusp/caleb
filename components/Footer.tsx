@@ -1,14 +1,7 @@
-import { contact, img, quickLinks, socials, supportLinks } from "@/lib/site";
-import { IconFacebook, IconInstagram, IconWhatsApp, IconYouTube } from "./Icons";
+import { contact, helpdeskLines, img, officialLines, quickLinks, socialHandle, socials, supportLinks } from "@/lib/site";
+import { IconPhone, IconWhatsApp, socialIcons } from "./Icons";
 import { NewsletterForm } from "./NewsletterForm";
 import { SmartLink } from "./SmartLink";
-
-const icons = {
-  Facebook: IconFacebook,
-  Instagram: IconInstagram,
-  WhatsApp: IconWhatsApp,
-  YouTube: IconYouTube,
-};
 
 export function Footer() {
   return (
@@ -21,16 +14,17 @@ export function Footer() {
           <h4>Social Media</h4>
           <ul className="social-row">
             {socials.map((item) => {
-              const Icon = icons[item.label as keyof typeof icons];
+              const Icon = socialIcons[item.icon];
               return (
-                <li key={item.label}>
-                  <a href={item.href} aria-label={item.label}>
+                <li key={item.href}>
+                  <a href={item.href} aria-label={item.label} title={item.label} target="_blank" rel="noopener noreferrer">
                     <Icon />
                   </a>
                 </li>
               );
             })}
           </ul>
+          <p className="social-handle">Follow us on all socials: {socialHandle}</p>
         </div>
         <div>
           <div className="footer-links-row">
@@ -61,9 +55,23 @@ export function Footer() {
                 <li>
                   <a href={`mailto:${contact.supportEmail}`}>{contact.supportEmail}</a>
                 </li>
-                <li>
-                  <a href={contact.phoneHref}>{contact.phone}</a>
-                </li>
+                {helpdeskLines.map((line) => (
+                  <li key={line.whatsapp}>
+                    <IconWhatsApp />
+                    <a href={line.whatsapp} target="_blank" rel="noopener noreferrer">
+                      Helpdesk: {line.display}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <h4 className="footer-subhead">Official Lines</h4>
+              <ul className="footer-contact">
+                {officialLines.map((line) => (
+                  <li key={line.tel}>
+                    <IconPhone />
+                    <a href={line.tel}>{line.display}</a>
+                  </li>
+                ))}
               </ul>
             </div>
           </div>

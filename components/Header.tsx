@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { APPLY_URL, img, nav } from "@/lib/site";
-import { IconChevron, IconClose, IconFacebook, IconInstagram, IconMenu, IconPin, IconTwitter, IconYouTube } from "./Icons";
+import { APPLY_URL, img, nav, socials } from "@/lib/site";
+import { IconChevron, IconClose, IconMenu, IconPin, socialIcons } from "./Icons";
 import { SmartLink } from "./SmartLink";
 
 export function Header() {
@@ -30,26 +30,16 @@ export function Header() {
             Imota Lagos State, Nigeria
           </p>
           <ul className="top-socials">
-            <li>
-              <a href="#" aria-label="Facebook">
-                <IconFacebook />
-              </a>
-            </li>
-            <li>
-              <a href="#" aria-label="Twitter">
-                <IconTwitter />
-              </a>
-            </li>
-            <li>
-              <a href="#" aria-label="Instagram">
-                <IconInstagram />
-              </a>
-            </li>
-            <li>
-              <a href="#" aria-label="YouTube">
-                <IconYouTube />
-              </a>
-            </li>
+            {socials.map((item) => {
+              const Icon = socialIcons[item.icon];
+              return (
+                <li key={item.href}>
+                  <a href={item.href} aria-label={item.label} title={item.label} target="_blank" rel="noopener noreferrer">
+                    <Icon />
+                  </a>
+                </li>
+              );
+            })}
           </ul>
         </div>
       </div>

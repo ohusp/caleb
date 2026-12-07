@@ -173,14 +173,6 @@ export function IconFacebook(props: IconProps) {
   );
 }
 
-export function IconTwitter(props: IconProps) {
-  return (
-    <svg {...filled(props)}>
-      <path d="M19.6 7.3c.5-.3.9-.8 1.1-1.4-.5.3-1.1.5-1.7.6A2.4 2.4 0 0 0 14.7 8c-2.1.1-3.8-1.5-3.8-3.4 0-.3 0-.5.1-.8C8.6 4 6.6 5.1 5.3 6.8c-.3.5-.4.9-.4 1.4 0 1 .5 1.9 1.3 2.4-.4 0-.9-.1-1.2-.4v.1c0 1.4 1 2.6 2.3 2.8-.2.1-.5.1-.8.1-.2 0-.3 0-.5-.1.3 1.1 1.4 1.9 2.6 1.9A4.8 4.8 0 0 1 4 16.3a6.8 6.8 0 0 0 3.7 1.1c4.4 0 6.8-3.7 6.8-6.9v-.3c.5-.3 1-.8 1.3-1.4-.4.2-.9.4-1.4.4z" />
-    </svg>
-  );
-}
-
 export function IconInstagram(props: IconProps) {
   return (
     <svg {...base(props)}>
@@ -198,3 +190,37 @@ export function IconYouTube(props: IconProps) {
     </svg>
   );
 }
+
+export function IconX(props: IconProps) {
+  return (
+    <svg {...filled(props)}>
+      <path d="M17.8 3.5h3.1l-6.8 7.7 8 10.3h-6.2l-4.9-6.3-5.6 6.3H2.3l7.2-8.2L1.8 3.5h6.4l4.4 5.8 5.2-5.8zm-1.1 16.2h1.7L7.3 5.2H5.5l11.2 14.5z" />
+    </svg>
+  );
+}
+
+export function IconTikTok(props: IconProps) {
+  return (
+    <svg {...filled(props)}>
+      <path d="M16.6 3h-3.1v12.3a2.7 2.7 0 1 1-2.7-2.7c.3 0 .5 0 .8.1V9.5a5.8 5.8 0 1 0 5 5.8V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-4.3-4.4z" />
+    </svg>
+  );
+}
+
+export function IconTelegram(props: IconProps) {
+  return (
+    <svg {...filled(props)}>
+      <path d="M21.4 4.2 2.9 11.3c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.8.8s.6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.5c.3-1.3-.5-1.9-1.3-1.5zM9.3 14l8.9-5.6c.4-.3.8-.1.5.2l-7.6 6.9-.3 3.2L9.3 14z" />
+    </svg>
+  );
+}
+
+export const socialIcons = {
+  Instagram: IconInstagram,
+  TikTok: IconTikTok,
+  X: IconX,
+  Facebook: IconFacebook,
+  WhatsApp: IconWhatsApp,
+  YouTube: IconYouTube,
+  Telegram: IconTelegram,
+};

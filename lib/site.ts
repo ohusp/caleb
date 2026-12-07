@@ -72,9 +72,31 @@ export const supportLinks = [
   { label: "Admission Requirements", href: "/admission-requirements" },
 ];
 
-export const socials = [
-  { label: "Facebook", href: "#" },
-  { label: "Instagram", href: "#" },
-  { label: "WhatsApp", href: "#" },
-  { label: "YouTube", href: "#" },
+export const socialHandle = "@cudlc_official";
+
+export type SocialIcon = "Instagram" | "TikTok" | "X" | "Facebook" | "WhatsApp" | "YouTube" | "Telegram";
+
+export const socials: { label: string; icon: SocialIcon; href: string }[] = [
+  { label: "Instagram", icon: "Instagram", href: "https://www.instagram.com/cudlc_official" },
+  { label: "TikTok", icon: "TikTok", href: "https://www.tiktok.com/@cudlc_official" },
+  { label: "X (Twitter)", icon: "X", href: "https://x.com/cudlc_official" },
+  { label: "Facebook", icon: "Facebook", href: "https://www.facebook.com/profile.php?id=61595921747778" },
+  { label: "WhatsApp Channel", icon: "WhatsApp", href: "https://whatsapp.com/channel/0029VbDZKkaKwqSKdYqYPI18" },
+  { label: "WhatsApp Broadcast Community", icon: "WhatsApp", href: "https://chat.whatsapp.com/GAc97Be913i4fYVdm1iLjh" },
+  { label: "YouTube", icon: "YouTube", href: "https://www.youtube.com/@cudlc_official" },
+  { label: "Telegram", icon: "Telegram", href: "https://t.me/Cudlc_official" },
 ];
+
+function localPhone(digits: string) {
+  return {
+    display: `${digits.slice(0, 4)} ${digits.slice(4, 7)} ${digits.slice(7)}`,
+    tel: `tel:+234${digits.slice(1)}`,
+    whatsapp: `https://wa.me/234${digits.slice(1)}`,
+  };
+}
+
+export const helpdeskLines = ["09050884098", "08032971127"].map(localPhone);
+
+export const officialLines = ["08111066581", "09079401471", "08133407155", "08032971127", "09050884098"].map(
+  localPhone,
+);
