@@ -31,8 +31,9 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Please check the form and try again.", errors }, { status: 422 });
   }
 
-  const apiUrl = process.env.CALEB_API_URL;
-  const secret = process.env.CONTACT_US_SECRET;
+  const clean = (value?: string) => value?.trim().replace(/^["']|["']$/g, "");
+  const apiUrl = clean(process.env.CALEB_API_URL);
+  const secret = clean(process.env.CONTACT_US_SECRET);
   if (!apiUrl || !secret) {
     console.error("CALEB_API_URL or CONTACT_US_SECRET is not set");
     return NextResponse.json({ error: FAILED, code: "MISSING_CONFIG" }, { status: 500 });
@@ -55,7 +56,7 @@ export async function POST(request: NextRequest) {
     });
   } catch (error) {
     console.error("Could not reach caleb-api", error);
-    return NextResponse.json({ error: FAILED, code: "API_UNREACHABLE" }, { status: 502 });
+    return NextResponse.json({ error: FAILED, code: "API_UNREACHABLE" }, { status: 500 });
   }
 
   if (response.status === 422) {
@@ -69,7 +70,7 @@ export async function POST(request: NextRequest) {
 
   if (!response.ok) {
     console.error("caleb-api rejected contact message", response.status, await response.text().catch(() => ""));
-    return NextResponse.json({ error: FAILED, code: `API_${response.status}` }, { status: 502 });
+    return NextResponse.json({ error: FAILED, code: `API_${response.status}` }, { status: 500 });
   }
 
   return NextResponse.json({ message: "Your message has been received." }, { status: 201 });
